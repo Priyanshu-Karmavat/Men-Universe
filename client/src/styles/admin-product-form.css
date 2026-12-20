@@ -1,0 +1,231 @@
+
+.admin-product-form-page {
+  min-height: 100vh;
+  padding: 150px 24px 90px;
+  background: #f8f7f4;
+  color: #171717;
+}
+
+.admin-product-form-container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.admin-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 38px;
+  transition: color 0.3s ease;
+}
+
+.admin-back-link:hover {
+  color: #000;
+}
+
+.admin-product-form-heading {
+  margin-bottom: 38px;
+}
+
+.admin-product-form-heading span {
+  color: #9b805b;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.admin-product-form-heading h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 5vw, 52px);
+  margin: 12px 0;
+}
+
+.admin-product-form-heading p {
+  color: #777;
+  font-size: 15px;
+}
+
+.admin-product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.admin-form-section {
+  background: #fff;
+  padding: 32px;
+  border: 1px solid #eae7e1;
+  border-radius: 12px;
+}
+
+.admin-form-section h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  margin-bottom: 25px;
+}
+
+.admin-form-section > label:not(.admin-image-upload) {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 20px 0 9px;
+}
+
+.admin-form-section input:not([type="checkbox"]),
+.admin-form-section select,
+.admin-form-section textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #e5e5e5;
+  border-radius: 7px;
+  background: #fff;
+  color: #171717;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.admin-form-section input:focus,
+.admin-form-section select:focus,
+.admin-form-section textarea:focus {
+  border-color: #9b805b;
+}
+
+.admin-form-section textarea {
+  resize: vertical;
+}
+
+.admin-form-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px !important;
+}
+
+.admin-form-checkbox input {
+  width: 17px;
+  height: 17px;
+  accent-color: #171717;
+}
+
+.admin-image-upload {
+  min-height: 190px;
+  border: 2px dashed #d8d2c8;
+  border-radius: 10px;
+  background: #faf9f7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  color: #806b50;
+  text-align: center;
+  padding: 25px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.admin-image-upload:hover {
+  background: #f4f0e9;
+  border-color: #9b805b;
+}
+
+.admin-image-upload strong {
+  color: #222;
+  font-size: 15px;
+}
+
+.admin-image-upload span {
+  color: #888;
+  font-size: 12px;
+}
+
+.admin-image-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.admin-image-preview {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.admin-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-image-preview button {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 29px;
+  height: 29px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.admin-product-submit {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 7px;
+  background: #171717;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.admin-product-submit:hover {
+  background: #806b50;
+}
+
+.admin-product-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-form-error {
+  padding: 13px 16px;
+  background: #fff0f0;
+  color: #c0392b;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .admin-product-form-page {
+    padding: 125px 16px 60px;
+  }
+
+  .admin-form-section {
+    padding: 22px 17px;
+  }
+
+  .admin-form-section h2 {
+    font-size: 20px;
+  }
+
+  .admin-image-upload {
+    min-height: 160px;
+  }
+}
