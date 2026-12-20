@@ -22,6 +22,7 @@ import { CartProvider } from "./context/CartContext";
 import { AuthProvider } from "./context/AuthContext";
 import Account from "./pages/Account";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AdminCustomers from "./pages/AdminCustomers";
 
 function App() {
   return (
@@ -105,6 +106,14 @@ function App() {
             element={
               <AdminRoute>
                 <AdminOrderDetails />
+              </AdminRoute>
+            }
+          />
+          <Route
+            path="/admin/customers"
+            element={
+              <AdminRoute>
+                <AdminCustomers />
               </AdminRoute>
             }
           />

@@ -14,6 +14,7 @@ const adminRoutes = require("./routes/adminRoutes");
 const adminProductRoutes = require("./routes/adminProductRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const adminOrderRoutes = require("./routes/adminOrderRoutes");
+const adminUserRoutes = require("./routes/adminUserRoutes");
 
 const app = express();
 
@@ -44,6 +45,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/admin/products", adminProductRoutes);
 app.use("/api/uploads", uploadRoutes);
 app.use("/api/admin/orders", adminOrderRoutes);
+app.use("/api/admin/users", adminUserRoutes);
 
 // Not found
 app.use((req, res) => {

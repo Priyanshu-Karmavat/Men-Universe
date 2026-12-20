@@ -26,6 +26,8 @@ function AdminOrders() {
   const [sortOrder, setSortOrder] = useState("newest");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const ordersPerPage = 10;
 
   const fetchOrders = async () => {
     try {
@@ -89,6 +91,15 @@ function AdminOrders() {
         : dateA - dateB;
     });
 
+  const totalPages = Math.ceil(filteredOrders.length / ordersPerPage);
+
+  const startIndex = (currentPage - 1) * ordersPerPage;
+
+  const currentOrders = filteredOrders.slice(
+    startIndex,
+    startIndex + ordersPerPage
+  );
+
   const formatPrice = (price) =>
     `₹${Number(price || 0).toLocaleString("en-IN")}`;
 
@@ -98,6 +109,18 @@ function AdminOrders() {
       month: "short",
       year: "numeric",
     });
+
+  const clearFilters = () => {
+    setSearch("");
+    setStatusFilter("All");
+    setSortOrder("newest");
+    setStartDate("");
+    setEndDate("");
+  };
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, statusFilter, startDate, endDate]);
 
   return (
     <>
@@ -208,6 +231,14 @@ function AdminOrders() {
               onChange={(e) => setEndDate(e.target.value)}
               aria-label="End date"
             />
+
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="admin-orders-clear-filters"
+            >
+              Clear Filters
+            </button>
           </div>
 
           {error && (
@@ -244,7 +275,7 @@ function AdminOrders() {
                 </thead>
 
                 <tbody>
-                  {filteredOrders.map((order) => (
+                  {currentOrders.map((order) => (
                     <tr key={order._id}>
                       <td>
                         #{order._id.slice(-8).toUpperCase()}
@@ -299,8 +330,38 @@ function AdminOrders() {
             </div>
           )}
 
+          {totalPages > 1 && (
+            <div className="admin-orders-pagination">
+              <button
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage((prev) => prev - 1)}
+              >
+                Previous
+              </button>
+
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
+
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage((prev) => prev + 1)}
+              >
+                Next
+              </button>
+            </div>
+          )}
+
           <div className="admin-orders-footer">
-            Showing {filteredOrders.length} of {orders.length} orders
+            Showing{" "}
+            {filteredOrders.length === 0 ? 0 : startIndex + 1}
+            {" - "}
+            {Math.min(startIndex + ordersPerPage, filteredOrders.length)}
+            {" of "}
+            {filteredOrders.length} filtered orders
+            {" ("}
+            {orders.length} total
+            {")"}
           </div>
 
         </div>

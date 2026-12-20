@@ -33,7 +33,7 @@ const AdminDashboard = () => {
       } catch (err) {
         setError(
           err.response?.data?.message ||
-          "Unable to load admin dashboard."
+            "Unable to load admin dashboard."
         );
       } finally {
         setLoading(false);
@@ -69,6 +69,27 @@ const AdminDashboard = () => {
     },
   ];
 
+  const quickActions = [
+    {
+      title: "Manage Products",
+      description: "Add, edit, remove products and manage inventory.",
+      icon: <FiPackage />,
+      link: "/admin/products",
+    },
+    {
+      title: "Manage Orders",
+      description: "View orders and update their delivery status.",
+      icon: <FiShoppingBag />,
+      link: "/admin/orders",
+    },
+    {
+      title: "Manage Customers",
+      description: "View registered customers and search accounts.",
+      icon: <FiUsers />,
+      link: "/admin/customers",
+    },
+  ];
+
   return (
     <>
       <Navbar />
@@ -91,9 +112,13 @@ const AdminDashboard = () => {
             </div>
           ) : (
             <>
+              {/* Dashboard Statistics */}
               <div className="admin-stats-grid">
                 {stats.map((stat) => (
-                  <div className="admin-stat-card" key={stat.title}>
+                  <div
+                    className="admin-stat-card"
+                    key={stat.title}
+                  >
                     <div className="admin-stat-icon">
                       {stat.icon}
                     </div>
@@ -105,23 +130,30 @@ const AdminDashboard = () => {
                   </div>
                 ))}
               </div>
+
+              {/* Admin Quick Actions */}
               <section className="admin-quick-actions">
-                <Link to="/admin/products" className="admin-quick-action">
-                  <div className="admin-quick-action-icon">
-                    <FiPackage />
-                  </div>
+                {quickActions.map((action) => (
+                  <Link
+                    to={action.link}
+                    className="admin-quick-action"
+                    key={action.title}
+                  >
+                    <div className="admin-quick-action-icon">
+                      {action.icon}
+                    </div>
 
-                  <div>
-                    <Link to="/admin/orders">
-                      Manage Orders
-                    </Link>
-                    <p>Add, edit, remove products and manage inventory.</p>
-                  </div>
+                    <div>
+                      <h3>{action.title}</h3>
+                      <p>{action.description}</p>
+                    </div>
 
-                  <FiArrowRight className="admin-quick-action-arrow" />
-                </Link>
+                    <FiArrowRight className="admin-quick-action-arrow" />
+                  </Link>
+                ))}
               </section>
 
+              {/* Recent Orders */}
               <section className="admin-recent-orders">
                 <div className="admin-section-heading">
                   <div>
@@ -153,6 +185,7 @@ const AdminDashboard = () => {
                               <strong>
                                 {order.user?.name || "Customer"}
                               </strong>
+
                               <small>
                                 {order.user?.email || ""}
                               </small>
@@ -164,13 +197,17 @@ const AdminDashboard = () => {
                               ).toLocaleDateString("en-IN")}
                             </td>
 
-                            <td>{formatPrice(order.totalPrice)}</td>
+                            <td>
+                              {formatPrice(order.totalPrice)}
+                            </td>
 
                             <td>
                               <span
-                                className={`admin-order-status ${order.orderStatus
-                                  .toLowerCase()
-                                  .replace(/\s+/g, "-")}`}
+                                className={`admin-order-status ${
+                                  order.orderStatus
+                                    .toLowerCase()
+                                    .replace(/\s+/g, "-")
+                                }`}
                               >
                                 {order.orderStatus}
                               </span>

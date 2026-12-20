@@ -332,3 +332,50 @@
     justify-content: center;
   }
 }
+
+
+.admin-orders-clear-filters {
+  padding: 12px 18px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-orders-clear-filters:hover {
+  background: #171717;
+  border-color: #171717;
+  color: #fff;
+}
+
+
+.admin-orders-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 0;
+}
+
+.admin-orders-pagination button {
+  padding: 10px 18px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  color: #171717;
+  cursor: pointer;
+}
+
+.admin-orders-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.admin-orders-pagination span {
+  font-size: 13px;
+  color: #555;
+}
