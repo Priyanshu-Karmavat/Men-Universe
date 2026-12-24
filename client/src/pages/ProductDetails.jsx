@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -22,7 +21,12 @@ import {
   getProducts,
 } from "../services/productService";
 
-import { adaptProduct, adaptProducts } from "../utils/productAdapter";
+import ProductReviews from "../components/product/ProductReviews";
+
+import {
+  adaptProduct,
+  adaptProducts,
+} from "../utils/productAdapter";
 
 import { useCart } from "../context/CartContext";
 
@@ -540,6 +544,9 @@ function ProductDetails() {
               )}
             </div>
           </section>
+
+          {/* CUSTOMER REVIEWS */}
+          <ProductReviews productId={product.id} />
 
           {/* RELATED PRODUCTS */}
           {relatedProducts.length > 0 && (
